@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Our Little Christmas Story ♡</title>
+<style>
+  :root{
+    --ink:#43515e; --pink:#f5c8d8; --pink-dark:#dc91ad;
+    --blue:#dcecf5; --snow:#f7fbff; --red:#d98c9b;
+    --green:#a9c8b8; --gold:#e8d6a6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; min-height:100vh; overflow-x:hidden;
+    font-family:"Trebuchet MS",Arial,sans-serif; color:var(--ink);
+    background:radial-gradient(ellipse at top,#fff 0%,#fbfdff 55%,#f4f9fc 100%);
+  }
+  button{font:inherit}
+  .snow-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+  .flake{position:absolute;top:-12px;color:#b9d7e8;opacity:.75;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh) translateX(35px) rotate(360deg)}}
+  .page{
+    display:none; min-height:100svh; padding:28px 18px 42px;
+    position:relative; isolation:isolate; overflow:hidden;
+  }
+  .page.active{display:flex;align-items:center;justify-content:center;animation:appear .65s ease both}
+  @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .wrap{width:min(900px,100%);text-align:center;position:relative;z-index:2}
+  .eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:#b18b9a;margin:0 0 13px}
+  h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(2.35rem,7vw,4.8rem);line-height:1.05;margin:0 0 15px;color:#566674}
+  h2{font-family:Georgia,serif;font-weight:normal;font-size:clamp(2rem,5vw,3.2rem);margin:0 0 15px;color:#566674}
+  .subtitle{font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.8;max-width:600px;margin:0 auto;color:#788792}
+  .art{
+    width:min(660px,100%);margin:25px auto 18px;position:relative;
+    border-radius:32px;background:linear-gradient(180deg,#fff 0%,#f4faff 100%);
+    border:1px solid #edf3f7;box-shadow:0 18px 55px #b8cedb2b;
+    padding:8px;overflow:hidden;
+  }
+  .art svg{display:block;width:100%;height:auto}
+  .btn{
+    border:0;border-radius:999px;padding:14px 27px;margin:20px 7px 0;
+    background:#eebdce;color:#654b58;box-shadow:0 8px 20px #e8c3d1a0;
+    cursor:pointer;transition:transform .2s,box-shadow .2s;font-weight:bold;
+  }
+  .btn:hover{transform:translateY(-3px);box-shadow:0 12px 25px #e8c3d1c0}
+  .btn.secondary{background:#edf5fa;color:#657b89;box-shadow:none}
+  .dots{display:flex;justify-content:center;gap:8px;margin:22px 0 0}
+  .dot{width:7px;height:7px;border-radius:50%;background:#dce6eb}
+  .dot.active{width:22px;border-radius:10px;background:#e6aabd}
+  .note{
+    max-width:620px;margin:22px auto 0;padding:23px 25px;
+    border:1px solid #f0e4e9;border-radius:22px;background:#ffffffc9;
+    color:#71808b;line-height:1.9;font-size:1.04rem;
+  }
+  .note strong{color:#c17e98;font-weight:normal}
+  .signature{font-family:Georgia,serif;font-style:italic;color:#c17e98;font-size:1.2rem;margin-top:18px}
+  .tiny{font-size:.82rem;color:#a2afb8;margin-top:17px}
+  .heart{display:inline-block;color:#e5a2b8;animation:beat 1.5s infinite}
+  @keyframes beat{50%{transform:scale(1.22)}}
+  .cloud{position:absolute;border-radius:50%;background:#f3f8fb;filter:blur(1px);z-index:0}
+  .cloud.one{width:190px;height:70px;top:13%;left:-55px}
+  .cloud.two{width:230px;height:85px;bottom:9%;right:-75px}
+  .reindeer{transform-origin:center;animation:float 3.5s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translate(0,0) rotate(-1deg)}25%{transform:translate(9px,-6px) rotate(0deg)}50%{transform:translate(18px,-11px) rotate(1deg)}75%{transform:translate(9px,-6px) rotate(0deg)}}
+  .sparkle{animation:twinkle 2s ease-in-out infinite alternate;transform-origin:center}
+  @keyframes twinkle{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.15)}}
+  footer{position:relative;z-index:2;text-align:center;font-size:.75rem;color:#b0bdc5;margin-top:22px}
+  @media(max-width:520px){
+    .page{padding:22px 13px 30px}
+    .art{border-radius:23px;margin-top:22px}
+    .note{padding:19px 17px;font-size:.98rem}
+    .btn{padding:13px 22px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<div class="snow-layer" id="snow" aria-hidden="true"></div>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+  <div class="cloud one"></div><div class="cloud two"></div>
+  <main class="wrap">
+    <p class="eyebrow">a little winter surprise · december</p>
+    <h1>Our Little<br>Christmas Story <span class="heart">♡</span></h1>
+    <p class="subtitle">Hey you… I made a tiny magical place for us.<br>Come on, our Christmas adventure is waiting.</p>
+    <div class="art">
+      <svg viewBox="0 0 700 390" role="img" aria-label="Two cute chibi characters sitting together on a reindeer in a snowy winter sky">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#eaf5fb"/></linearGradient>
+          <linearGradient id="coat" x2="0" y2="1"><stop stop-color="#f4cbd8"/><stop offset="1" stop-color="#e9aebe"/></linearGradient>
+        </defs>
+        <rect width="700" height="390" rx="25" fill="url(#sky)"/>
+        <g fill="#fff" opacity=".9"><ellipse cx="80" cy="105" rx="75" ry="22"/><ellipse cx="620" cy="82" rx="90" ry="25"/><ellipse cx="560" cy="300" rx="110" ry="26"/></g>
+        <g class="sparkle" fill="#e6c98f"><path d="M105 65l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/><path d="M585 150l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/></g>
+        <g fill="#a9c9dc"><circle cx="175" cy="75" r="4"/><circle cx="500" cy="55" r="4"/><circle cx="630" cy="235" r="5"/><circle cx="80" cy="265" r="4"/></g>
+        <g class="reindeer">
+          <!-- antlers -->
+          <path d="M455 179q-22-25-13-48m13 25q20-5 21-25m-21 8q-17-11-15-28M482 178q22-25 13-48m-13 25q-20-5-21-25m21 8q17-11 15-28" fill="none" stroke="#a87958" stroke-width="9" stroke-linecap="round"/>
+          <!-- body and legs -->
+          <ellipse cx="365" cy="254" rx="145" ry="67" fill="#b9825f"/>
+          <path d="M270 290l-8 57m42-48l-3 51m139-53l11 51m-43-54l5 54" stroke="#986447" stroke-width="17" stroke-linecap="round"/>
+          <path d="M247 232q-45-23-54-4q23 29 57 23" fill="#a87555"/>
+          <path d="M476 221q42-23 59 5q-15 31-54 22" fill="#b9825f"/>
+          <ellipse cx="477" cy="193" rx="52" ry="49" fill="#c58e6b"/>
+          <ellipse cx="493" cy="209" rx="10" ry="8" fill="#df9b9b"/>
+          <circle cx="462" cy="187" r="5" fill="#3f4146"/><circle cx="491" cy="185" r="5" fill="#3f4146"/>
+          <path d="M473 199q8 8 15 0" fill="none" stroke="#754d43" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="510" cy="166" r="11" fill="#d98e9d"/>
+          <path d="M410 194q20 22 41 7" stroke="#e9c5a0" stroke-width="10" fill="none"/>
+          <path d="M335 192q27 21 58 2" stroke="#d98e9d" stroke-width="12" fill="none"/>
+          <!-- saddle -->
+          <path d="M285 203q78-43 153 1l-8 26q-74-30-139 0z" fill="#e8b7c8"/>
+          <path d="M351 202l13 27" stroke="#fff" stroke-width="5"/>
+          <!-- person left -->
+          <g>
+            <path d="M296 180q-5-48 34-54q41 3 39 54l-8 38h-63z" fill="#594d56"/>
+            <circle cx="330" cy="143" r="31" fill="#f4c9ac"/>
+            <path d="M300 143q-1-38 34-38q33 3 32 36q-13-16-28-17q-19 19-38 19" fill="#594d56"/>
+            <circle cx="319" cy="146" r="3.5" fill="#45414a"/><circle cx="340" cy="146" r="3.5" fill="#45414a"/>
+            <path d="M324 158q7 7 14 0" fill="none" stroke="#c77d83" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="309" cy="154" r="6" fill="#efa7aa" opacity=".8"/><circle cx="350" cy="154" r="6" fill="#efa7aa" opacity=".8"/>
+            <path d="M302 176q29-13 57 0l10 45h-75z" fill="#a9c8b8"/>
+            <path d="M301 183q-21 7-27 26" stroke="#f4c9ac" stroke-width="12" stroke-linecap="round"/>
+          </g>
+          <!-- person right -->
+          <g>
+            <path d="M365 174q-5-47 34-53q41 3 39 53l-8 40h-63z" fill="#8a604d"/>
+            <circle cx="399" cy="139" r="31" fill="#f3c6a9"/>
+            <path d="M369 140q-1-39 34-39q33 3 32 36q-12-15-27-17q-20 19-39 20" fill="#8a604d"/>
+            <circle cx="388" cy="142" r="3.5" fill="#45414a"/><circle cx="409" cy="142" r="3.5" fill="#45414a"/>
+            <path d="M393 154q7 7 14 0" fill="none" stroke="#c77d83" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="378" cy="151" r="6" fill="#efa7aa" opacity=".8"/><circle cx="419" cy="151" r="6" fill="#efa7aa" opacity=".8"/>
+            <path d="M370 173q29-13 57 0l10 48h-75z" fill="#e9aebe"/>
+            <path d="M373 182q-20 8-26 25" stroke="#f3c6a9" stroke-width="12" stroke-linecap="round"/>
+          </g>
+          <!-- little scarf -->
+          <path d="M356 180q24 12 46-1l-4 12q-22 13-44 0z" fill="#fff" opacity=".9"/>
+        </g>
+        <g fill="#fff"><circle cx="150" cy="185" r="4"/><circle cx="555" cy="260" r="4"/><circle cx="220" cy="320" r="5"/><circle cx="90" cy="330" r="3"/></g>
+        <text x="350" y="365" text-anchor="middle" fill="#91a8b7" font-size="15" font-family="Trebuchet MS">two little hearts, one winter ride ♡</text>
+      </svg>
+    </div>
+    <button class="btn" onclick="goTo(2)">Let's go on our ride ♡</button>
+    <div class="dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+    <footer>made with a little extra love</footer>
+  </main>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+  <div class="cloud one"></div><div class="cloud two"></div>
+  <main class="wrap">
+    <p class="eyebrow">somewhere above the snowy rooftops</p>
+    <h2>A Ride Just For Us</h2>
+    <p class="subtitle">No rush, no destination. Just you, me, and a little Christmas magic.</p>
+    <div class="art">
+      <svg viewBox="0 0 700 390" role="img" aria-label="The couple riding their reindeer over a snowy village">
+        <defs><linearGradient id="sky2" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e7f3fa"/></linearGradient></defs>
+        <rect width="700" height="390" rx="25" fill="url(#sky2)"/>
+        <g fill="#fff" stroke="#e5eff5" stroke-width="2">
+          <path d="M0 290l70-85 70 85 65-65 75 65v100H0z"/><path d="M420 290l75-90 75 90 60-70 70 70v100H420z"/>
+        </g>
+        <g fill="#d5e5ee"><path d="M55 244h30v-40l-15-20-15 20zM505 240h35v-45l-18-22-17 22zM600 260h28v-38l-14-18-14 18z"/></g>
+        <g fill="#fff" opacity=".9"><ellipse cx="120" cy="105" rx="90" ry="24"/><ellipse cx="580" cy="95" rx="85" ry="24"/></g>
+        <g class="sparkle" fill="#e6c98f"><path d="M165 55l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/><path d="M555 170l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/></g>
+        <g class="reindeer" transform="translate(0,-4)">
+          <path d="M455 179q-22-25-13-48m13 25q20-5 21-25m-21 8q-17-11-15-28M482 178q22-25 13-48m-13 25q-20-5-21-25m21 8q17-11 15-28" fill="none" stroke="#a87958" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="365" cy="254" rx="145" ry="67" fill="#b9825f"/>
+          <path d="M270 290l-8 57m42-48l-3 51m139-53l11 51m-43-54l5 54" stroke="#986447" stroke-width="17" stroke-linecap="round"/>
+          <path d="M247 232q-45-23-54-4q23 29 57 23" fill="#a87555"/>
+          <ellipse cx="477" cy="193" rx="52" ry="49" fill="#c58e6b"/><ellipse cx="493" cy="209" rx="10" ry="8" fill="#df9b9b"/>
+          <circle cx="462" cy="187" r="5" fill="#3f4146"/><circle cx="491" cy="185" r="5" fill="#3f4146"/>
+          <path d="M473 199q8 8 15 0" fill="none" stroke="#754d43" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="510" cy="166" r="11" fill="#d98e9d"/>
+          <path d="M285 203q78-43 153 1l-8 26q-74-30-139 0z" fill="#e8b7c8"/>
+          <!-- chibi pair -->
+          <circle cx="330" cy="143" r="31" fill="#f4c9ac"/><path d="M300 143q-1-38 34-38q33 3 32 36q-13-16-28-17q-19 19-38 19" fill="#594d56"/>
+          <circle cx="319" cy="146" r="3.5" fill="#45414a"/><circle cx="340" cy="146" r="3.5" fill="#45414a"/><path d="M324 158q7 7 14 0" fill="none" stroke="#c77d83" stroke-width="2.5"/>
+          <path d="M302 176q29-13 57 0l10 45h-75z" fill="#a9c8b8"/>
+          <circle cx="399" cy="139" r="31" fill="#f3c6a9"/><path d="M369 140q-1-39 34-39q33 3 32 36q-12-15-27-17q-20 19-39 20" fill="#8a604d"/>
+          <circle cx="388" cy="142" r="3.5" fill="#45414a"/><circle cx="409" cy="142" r="3.5" fill="#45414a"/><path d="M393 154q7 7 14 0" fill="none" stroke="#c77d83" stroke-width="2.5"/>
+          <path d="M370 173q29-13 57 0l10 48h-75z" fill="#e9aebe"/>
+          <path d="M356 180q24 12 46-1l-4 12q-22 13-44 0z" fill="#fff"/>
+        </g>
+        <path d="M90 300q80-30 150 0t150 0t150 0t100 0" fill="none" stroke="#c7dce8" stroke-width="3" stroke-dasharray="5 12"/>
+        <text x="350" y="365" text-anchor="middle" fill="#91a8b7" font-size="15" font-family="Trebuchet MS">the best place is beside you ♡</text>
+      </svg>
+    </div>
+    <div class="note">If I could spend Christmas anywhere in the world, I wouldn't need a fancy place or a perfect plan.<br><strong>I'd choose right here, next to you.</strong><br>Because even the simplest moments feel magical when they're with you.</div>
+    <button class="btn secondary" onclick="goTo(1)">← Back</button>
+    <button class="btn" onclick="goTo(3)">There's one more thing ♡</button>
+    <div class="dots"><span class="dot"></span><span class="dot active"></span><span class="dot"></span></div>
+    <footer>our own little winter wonderland</footer>
+  </main>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+  <div class="cloud one"></div><div class="cloud two"></div>
+  <main class="wrap">
+    <p class="eyebrow">before our little journey ends</p>
+    <h2>One Last Little Thing…</h2>
+    <p class="subtitle">I hope you know how special you are to me.</p>
+    <div class="art">
+      <svg viewBox="0 0 700 300" role="img" aria-label="A small decorated Christmas tree with hearts and snowflakes">
+        <rect width="700" height="300" rx="25" fill="#f5faff"/>
+        <g class="sparkle" fill="#e6c98f"><path d="M145 55l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/><path d="M555 65l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/></g>
+        <g transform="translate(350 20)">
+          <path d="M0 18l-17 28h12l-28 40h18l-37 52h104L15 86h18L5 46h12z" fill="#a9c8b8"/>
+          <path d="M-52 137h104l-15 20h-74z" fill="#8fb5a4"/>
+          <rect x="-7" y="157" width="14" height="25" rx="3" fill="#b98b70"/>
+          <path d="M0 0l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z" fill="#e8d6a6"/>
+          <g fill="#e8aabd"><circle cx="-18" cy="82" r="6"/><circle cx="19" cy="105" r="6"/><circle cx="-32" cy="126" r="6"/><circle cx="34" cy="137" r="6"/></g>
+          <g fill="#fff"><circle cx="0" cy="60" r="5"/><circle cx="23" cy="77" r="4"/><circle cx="-8" cy="115" r="4"/></g>
+          <path d="M-30 72q30 17 60 0M-44 111q44 19 88 0" fill="none" stroke="#f7e5ec" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <g fill="#e9aabd" font-size="30"><text x="215" y="120">♡</text><text x="455" y="145">♡</text><text x="245" y="220">♡</text><text x="435" y="225">♡</text></g>
+        <g fill="#b9d7e8"><circle cx="125" cy="185" r="4"/><circle cx="570" cy="190" r="5"/><circle cx="180" cy="75" r="3"/><circle cx="520" cy="80" r="3"/></g>
+        <text x="350" y="270" text-anchor="middle" fill="#91a8b7" font-size="15" font-family="Trebuchet MS">Merry Christmas, my favourite person ♡</text>
+      </svg>
+    </div>
+    <div class="note">
+      I don't know what every Christmas ahead will look like, but I do know that I'm grateful for the moments, smiles, silly conversations and memories we share.<br><br>
+      I hope your days are filled with warmth, your heart stays happy, and life gives you a thousand reasons to smile.<br><br>
+      <strong>Thank you for being you. You make my world a little softer and a lot more beautiful.</strong>
+      <div class="signature">Merry Christmas, you. ♡</div>
+    </div>
+    <button class="btn" onclick="showHug()">A little hug for you ♡</button>
+    <p id="hugMessage" class="signature" aria-live="polite"></p>
+    <button class="btn secondary" onclick="goTo(2)">← Read it again</button>
+    <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot active"></span></div>
+    <footer>made just for you · with love ♡</footer>
+  </main>
+</section>
+
+<script>
+  // Create gentle falling snow. Change the number to make it lighter or heavier.
+  const snow = document.getElementById('snow');
+  for (let i = 0; i < 34; i++) {
+    const flake = document.createElement('span');
+    flake.className = 'flake';
+    flake.textContent = Math.random() > .5 ? '❄' : '•';
+    flake.style.left = Math.random() * 100 + '%';
+    flake.style.animationDuration = (8 + Math.random() * 12) + 's';
+    flake.style.animationDelay = (-Math.random() * 18) + 's';
+    flake.style.fontSize = (8 + Math.random() * 12) + 'px';
+    snow.appendChild(flake);
+  }
+
+  // Switch between the three pages.
+  function goTo(pageNumber) {
+    document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+    document.getElementById('page' + pageNumber).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // A tiny surprise when she taps the hug button.
+  function showHug() {
+    document.getElementById('hugMessage').textContent = 'Sending you the biggest, warmest Christmas hug, my sweetest halwi! ♡ Me sweetest halwi';
+  }
+</script>
+</body>
+</html>
